@@ -9,7 +9,7 @@
   DualSense illustration: source D-pad arrows, white face-button discs,
   2048x1024 BC7 texture and a 94%-height proportion correction.
 - Install as a self-contained `mods/dualsense` folder, served by the separate
-  mods-folder loader 0.1.0+.
+  Mod Loader Extension 0.1.0+.
 - `play.sh` gates the mod with `dualsense/.disabled` from the connected
   DualSense.
 - Tested against GTA VI Xbox Series 1.0.2.1 (`1794606036`) on VIctory-xmem

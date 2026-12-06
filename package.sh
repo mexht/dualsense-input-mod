@@ -36,5 +36,5 @@ DUALSENSE_MODS_DIR="$mods" "$root/tools/install_mods_folder.sh" "$mods"
 
 echo
 echo "Installed into: $mods/dualsense"
-echo "Loader needed:  $mods/mods_loader.dll (mods-folder loader 0.1.0+)"
+echo "Extension needed:  $mods/mod_loader_ext.dll (Mod Loader Extension 0.1.0+)"
 echo "Start:          $root/play.sh   (toggles dualsense/.disabled on the controller)"

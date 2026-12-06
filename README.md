@@ -21,7 +21,7 @@ left untouched.
 ## Status
 
 The mod is a folder in VIctory's mods folder, served by the separate
-**mods-folder loader** (`mods_loader.dll`). The game install is never written to
+**Mod Loader Extension** (`mod_loader_ext.dll`). The game install is never written to
 and no mirror folder is used.
 
 - `rpf/data.rpf` — the eight Xbox-specific sprites in the `input_icons` Scaleform
@@ -30,10 +30,10 @@ and no mirror folder is used.
 - `files/data/ttdb/ui/platform.ttpf` — the controls screen's 2048x1024 BC7
   controller illustration is replaced with a DualSense drawing.
 
-**Dependency:** this mod needs `mods_loader.dll` 0.1.0 or newer, installed in
-the mods folder. The loader is a separate project and release; it serves both
-the rebuilt archive and the loose texture. The DualSense package does not
-bundle the loader.
+**Dependency:** this mod needs the **Mod Loader Extension**
+(`mod_loader_ext.dll`) 0.1.0 or newer, installed in the mods folder. The
+extension is a separate project and release; it serves both the rebuilt
+archive and the loose texture. The DualSense package does not bundle it.
 
 The `dualsense_input.asi` runtime hook in `src/` is **experimental and not
 installed**: the `ReadFile` detour crashes the tested Xbox 1.0.2.1 build during
@@ -46,9 +46,9 @@ working one.
 - **Game:** GTA VI Xbox Series `1.0.2.1`, PE timestamp `1794606036`, story mode
 - **Runtime:** VIctory-xmem `79c9ffe` (RDNA3 fork), GE-Proton 11-16
 - **Hardware:** Ryzen 7 7800X3D, Radeon RX 7900 XT, 2560x1440, FSR 4 Quality
-- **Loaded:** `mods_loader.dll` 0.1.0 and the `dualsense` mod folder; the
-  loader log showed `data.rpf` and `G:\.\data\ttdb\ui\platform.ttpf`
-  redirected into `mods/dualsense`.
+- **Loaded:** `mod_loader_ext.dll` 0.1.0 and the `dualsense` mod folder; the
+  extension log showed `data.rpf` and
+  `G:\.\data\ttdb\ui\platform.ttpf` redirected into `mods/dualsense`.
 - **Result:** controls screen showed the DualSense controller art, L1/L2/R1/R2
   capsules, triangle/circle/square/cross prompts and the game's own D-pad and
   stick prompts. No `0xc0000005` or other exceptions; the game stayed in story
@@ -62,8 +62,8 @@ Requirements: the game's own `data.rpf` and `platform.ttpf` (read only), Python
 encoder, and the separate loader DLL installed in the mods folder.
 
 ```sh
-# 1. Install the loader first (mods_loader.dll 0.1.0+): see its release.
-#    Expected at: /path/to/mods/mods_loader.dll
+# 1. Install the Mod Loader Extension first (mod_loader_ext.dll 0.1.0+).
+#    Expected at: /path/to/mods/mod_loader_ext.dll
 
 # 2. Build the DualSense data and install it
 ./package.sh /path/to/GTA6.Xbox.v1.0.2.1 [/path/to/mods]
@@ -72,11 +72,11 @@ encoder, and the separate loader DLL installed in the mods folder.
 The installed layout:
 
 ```
-mods/mods_loader.dll                         from the loader project
+mods/mod_loader_ext.dll                         from the extension release
 mods/dualsense/mod.json
 mods/dualsense/rpf/data.rpf
 mods/dualsense/files/data/ttdb/ui/platform.ttpf
-mods/dualsense/dualsense_mods.log            written by the loader
+mods/mod_loader_ext.log                      written by the extension
 ```
 
 The `.disabled` marker in `mods/dualsense/` is the launch gate; `play.sh`
@@ -96,7 +96,7 @@ TTPF_STUDIO=/path/to/ttpf-studio \
     --png build/dualsense.png \
     --out build/platform.dualsense2x.ttpf
 
-# 3. Copy into the mods folder (the loader must already be installed)
+# 3. Copy into the mods folder (the extension must already be installed)
 ./tools/install_mods_folder.sh [/path/to/mods]
 ```
 
@@ -109,7 +109,7 @@ TTPF_STUDIO=/path/to/ttpf-studio \
 
 The mod is on when a Sony DualSense or DualSense Edge is connected (USB,
 Bluetooth, or through udev's `by-id` names); otherwise `play.sh` creates
-`mods/dualsense/.disabled`, so the loader skips the mod and an Xbox pad keeps
+`mods/dualsense/.disabled`, so the extension skips the mod and an Xbox pad keeps
 the Xbox prompts. `VICTORY_DUALSENSE=1` forces it on and `=0` forces it off:
 
 ```sh

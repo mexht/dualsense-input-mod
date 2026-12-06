@@ -4,7 +4,7 @@
 #   ./play.sh [play|warm|shaders] [VAR=value ...]
 #   ./play.sh --check                 # print the decision, do not start
 #
-# This mod depends on the mods-folder loader (mods_loader.dll).  The loader
+# This mod depends on the Mod Loader Extension (mod_loader_ext.dll).  The extension
 # serves mods/dualsense/rpf/data.rpf and mods/dualsense/files/...; this script
 # only toggles mods/dualsense/.disabled from the connected controller.
 #
@@ -24,7 +24,7 @@ victory_root=${VICTORY_ROOT:-$HOME/scratch/VIctory-xmem-RDNA3}
 conf=$victory_root/run.conf
 mods=${DUALSENSE_MODS_DIR:-$victory_root/mods}
 mod=$mods/dualsense
-loader=$mods/mods_loader.dll
+loader=$mods/mod_loader_ext.dll
 
 check=
 if [[ ${1:-} == --check ]]; then
@@ -125,9 +125,9 @@ if [[ -n $check ]]; then
   echo "  game: $original"
   echo "  mods: $mods"
   if [[ -f $loader ]]; then
-    echo "  loader: installed"
+    echo "  extension: installed"
   else
-    echo "  loader: missing (install mods_loader.dll first)"
+    echo "  extension: missing (install mod_loader_ext.dll first)"
   fi
   if [[ -f $mod/rpf/data.rpf && -f $mod/files/data/ttdb/ui/platform.ttpf ]]; then
     echo "  mod: installed ($mod)"
@@ -140,7 +140,7 @@ if [[ -n $check ]]; then
 fi
 
 if [[ ! -f $loader ]]; then
-  echo "play.sh: missing $loader — install the mods-folder loader 0.1.0+ first" >&2
+  echo "play.sh: missing $loader — install the Mod Loader Extension 0.1.0+ first" >&2
   exit 1
 fi
 for f in "$mod/rpf/data.rpf" "$mod/files/data/ttdb/ui/platform.ttpf"; do

@@ -4,13 +4,13 @@
 #   ./tools/install_mods_folder.sh [mods folder]
 #
 # Default mods folder: $VIctory-xmem/mods (VICTORY_MODS_DIR in run.conf).
-# This mod requires the separate mods-folder loader (mods_loader.dll, 0.1.0+).
+# This mod requires the separate Mod Loader Extension (mod_loader_ext.dll, 0.1.0+).
 #
-#   mods/mods_loader.dll                       from the loader release
+#   mods/mod_loader_ext.dll                       from the extension release
 #   mods/dualsense/mod.json
 #   mods/dualsense/rpf/data.rpf
 #   mods/dualsense/files/data/ttdb/ui/platform.ttpf
-#   mods/dualsense/dualsense_mods.log           (written by the loader)
+#   mods/mod_loader_ext.log                     (written by the extension)
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -24,12 +24,12 @@ for f in "$archive" "$texture"; do
   [[ -f $f ]] || { echo "missing $f; run ./package.sh or build the data first" >&2; exit 1; }
 done
 
-if [[ ! -f $mods/mods_loader.dll ]]; then
+if [[ ! -f $mods/mod_loader_ext.dll ]]; then
   cat >&2 <<'EOF'
-The mods-folder loader is not installed.
-Install mods_loader.dll 0.1.0 or later first, then run this again:
-  mods/mods_loader.dll
-The DualSense mod depends on it; this package does not bundle the loader.
+The Mod Loader Extension is not installed.
+Install mod_loader_ext.dll 0.1.0 or later first, then run this again:
+  mods/mod_loader_ext.dll
+The DualSense mod depends on it; this package does not bundle the extension.
 EOF
   exit 1
 fi
@@ -50,5 +50,5 @@ echo "  dualsense/mod.json"
 echo "  dualsense/rpf/data.rpf"
 echo "  dualsense/files/data/ttdb/ui/platform.ttpf"
 echo
-echo "Loader: $mods/mods_loader.dll"
+echo "Extension: $mods/mod_loader_ext.dll"
 echo "Launch: ./play.sh   (toggles dualsense/.disabled on the controller)"

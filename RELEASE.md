@@ -7,13 +7,13 @@ GTA VI on VIctory/Darner.
 
 ## Dependency
 
-Requires the separate **mods-folder loader** `mods_loader.dll` 0.1.0 or newer.
-Install the loader first; this package does not bundle it.
+Requires the separate **Mod Loader Extension** `mod_loader_ext.dll` 0.1.0 or newer.
+Install the extension first; this package does not bundle it.
 
 ## Assets
 
 - `dualsense-input-0.1.0.zip` (full mod folder)
-  SHA-256: `cc032bcae35bb2a390ed3759228ee2dbbf8099aa3f8f5d804e26a67dadda5fd9`
+  SHA-256: `5db328cab4e07d6ea9fe221db383f03a774c534b80906da12d332df1bbb6c2f9`
 
 ## Install
 

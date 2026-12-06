@@ -3,7 +3,7 @@
 #
 #   ./install.sh [/path/to/mods]
 #
-# The separate mods-folder loader (mods_loader.dll 0.1.0+) must be installed
+# The separate Mod Loader Extension (mod_loader_ext.dll 0.1.0+) must be installed
 # first.  This package does not bundle it.
 set -euo pipefail
 
@@ -17,11 +17,11 @@ else
   mods=$victory_root/mods
 fi
 
-if [[ ! -f $mods/mods_loader.dll ]]; then
+if [[ ! -f $mods/mod_loader_ext.dll ]]; then
   cat >&2 <<'EOF'
-The mods-folder loader is not installed.
-Install mods_loader.dll 0.1.0 or later first, then run this again.
-The DualSense package does not bundle the loader.
+The Mod Loader Extension is not installed.
+Install mod_loader_ext.dll 0.1.0 or later first, then run this again.
+The DualSense package does not bundle the extension.
 EOF
   exit 1
 fi
