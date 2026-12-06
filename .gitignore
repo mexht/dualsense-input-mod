@@ -1,0 +1,13 @@
+/build/
+/dist/
+*.zip
+*.sha256
+*.rpf
+*.ttpf
+*.asi
+*.exe
+*.o
+*.log
+src/payload.h
+__pycache__/
+*.pyc
